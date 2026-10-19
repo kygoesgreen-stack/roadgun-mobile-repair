@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import MapEmbed from "./MapEmbed";
 
 // Towns with an href have their own page under /service-areas/.
 // Jacksonville is covered on this page (home-jacksonville.tsx).
@@ -91,6 +92,12 @@ export default function ServiceArea() {
               </div>
             </div>
           </div>
+
+          <MapEmbed
+            query="Jacksonville, NC"
+            label="Map of Jacksonville, NC"
+            className="mt-6 border border-dark-600 bg-dark-800 text-steel-300"
+          />
         </motion.div>
       </div>
     </section>

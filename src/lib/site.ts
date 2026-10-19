@@ -64,6 +64,8 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // Search Console labels a BreadcrumbList with no name "Unnamed item".
+    name: items.map((item) => item.name).join(" > "),
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
