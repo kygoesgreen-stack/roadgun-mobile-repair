@@ -312,6 +312,17 @@ export default function ContactForm() {
                 {errors.location && <p className="mt-1 text-xs text-red-400">{errors.location}</p>}
               </div>
 
+              <p className="rounded-lg border border-dark-600 bg-dark-900 p-4 text-sm text-steel-400">
+                <strong className="text-white">Heads up:</strong> a dispatch fee,
+                paid through Square, is required to book a mobile appointment.
+                It is nonrefundable once the technician is on the way. Repairs
+                and parts are quoted separately.{" "}
+                <a href="/dispatch-policy/" className="text-orange-400 underline hover:text-orange-500">
+                  Read the dispatch policy
+                </a>
+                .
+              </p>
+
               {status === "error" && (
                 <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
                   Something went wrong. Please try again or call us directly at{" "}

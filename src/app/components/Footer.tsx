@@ -102,7 +102,13 @@ export default function Footer() {
             <p className="text-xs text-steel-500">
               &copy; {year} Roadgun Mobile Repair. All rights reserved.
             </p>
-            <div className="flex gap-4 text-xs text-steel-500">
+            <div className="flex flex-wrap justify-center gap-4 text-xs text-steel-500">
+              <a
+                href="/dispatch-policy/"
+                className="transition-colors hover:text-orange-400"
+              >
+                Dispatch Policy
+              </a>
               <a
                 href="/privacy-policy/"
                 className="transition-colors hover:text-orange-400"

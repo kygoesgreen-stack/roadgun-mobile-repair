@@ -18,7 +18,7 @@ export default function TermsAndConditions() {
         </span>
       </h1>
       <p className="mt-2 text-sm text-steel-400">
-        Last updated: July 24, 2026
+        Last updated: November 12, 2026
       </p>
 
       <div className="mt-8 space-y-8 text-steel-300 leading-relaxed">
@@ -80,8 +80,22 @@ export default function TermsAndConditions() {
               when scheduling.
             </li>
             <li>
+              A dispatch fee is required at booking to secure mobile
+              appointments. Once the technician has been dispatched, the
+              dispatch fee is nonrefundable, including for cancellations,
+              unavailable customers, inaccessible vehicles, and missed
+              appointments. See our{" "}
+              <a
+                href="/dispatch-policy/"
+                className="text-orange-400 hover:text-orange-500 transition-colors"
+              >
+                Mobile Service &amp; Dispatch Policy
+              </a>
+              .
+            </li>
+            <li>
               If you need to cancel or reschedule, please contact us as soon as
-              possible.
+              possible, before the technician is dispatched.
             </li>
           </ul>
         </section>
@@ -96,7 +110,10 @@ export default function TermsAndConditions() {
               based on parts and labor required.
             </li>
             <li>
-              Payment is due upon completion of services rendered.
+              The dispatch fee is paid through Square before the technician
+              leaves for your appointment. Payment for any additional
+              diagnostic labor, repairs, or parts is due upon completion of
+              services rendered.
             </li>
             <li>We accept cash, checks, and major credit cards.</li>
             <li>

@@ -67,6 +67,15 @@ export default function HowItWorks() {
             </motion.div>
           ))}
         </div>
+
+        <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-steel-400">
+          A dispatch fee is paid at booking to lock in your appointment and is
+          nonrefundable once we are on the way.{" "}
+          <a href="/dispatch-policy/" className="text-orange-400 underline hover:text-orange-500">
+            See the dispatch policy
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
