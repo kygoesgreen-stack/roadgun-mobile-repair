@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { useBotCheck } from "./use-bot-check";
 
 interface FormData {
   name: string;
@@ -33,6 +34,7 @@ export default function ContactForm() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const { box, getToken, resetBotCheck } = useBotCheck("dark");
 
   const validate = (): FormErrors => {
     const e: FormErrors = {};
@@ -76,6 +78,7 @@ export default function ContactForm() {
         issue: formData.issue.trim(),
         location: formData.location.trim(),
         source: "roadgun-mobile-repair-website",
+        "cf-turnstile-response": await getToken(),
         submittedAt: new Date().toISOString(),
       };
 
@@ -101,6 +104,7 @@ export default function ContactForm() {
       });
     } catch {
       setStatus("error");
+      resetBotCheck();
     }
   };
 
@@ -310,6 +314,7 @@ export default function ContactForm() {
                   placeholder="Address or zip code"
                 />
                 {errors.location && <p className="mt-1 text-xs text-red-400">{errors.location}</p>}
+                <div ref={box} />
               </div>
 
               <p className="rounded-lg border border-dark-600 bg-dark-900 p-4 text-sm text-steel-400">

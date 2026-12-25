@@ -3,7 +3,15 @@ export async function onRequestPost(context) {
   const webhookUrl = env.N8N_WEBHOOK_URL;
 
   try {
-    const body = await request.text();
+    let body = await request.text();
+    try {
+      // Bot check token. n8n checks it; always send the key so a post without one gets scored stricter.
+      const lead = JSON.parse(body);
+      lead["cf-turnstile-response"] = String(lead["cf-turnstile-response"] || "").slice(0, 2048);
+      body = JSON.stringify(lead);
+    } catch {
+      // not JSON: pass it on as is, like before
+    }
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
